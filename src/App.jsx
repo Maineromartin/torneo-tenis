@@ -212,7 +212,9 @@ export default function App() {
                     <div className="match-row">
                       <div className="team-info">
                         <div className="team-name">{tA.teamName}</div>
-                        {tA.teamName !== tA.players && <div className="team-players">{tA.players}</div>}
+                        {(m.customPlayersA || tA.teamName !== tA.players) && (
+                          <div className="team-players">{m.customPlayersA || tA.players}</div>
+                        )}
                       </div>
                       <div className="score-box">{m.scoreA === "" ? "-" : m.scoreA}</div>
                     </div>
@@ -220,7 +222,9 @@ export default function App() {
                     <div className="match-row">
                       <div className="team-info">
                         <div className="team-name">{tB.teamName}</div>
-                        {tB.teamName !== tB.players && <div className="team-players">{tB.players}</div>}
+                        {(m.customPlayersB || tB.teamName !== tB.players) && (
+                          <div className="team-players">{m.customPlayersB || tB.players}</div>
+                        )}
                       </div>
                       <div className="score-box">{m.scoreB === "" ? "-" : m.scoreB}</div>
                     </div>
@@ -339,9 +343,66 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setEditingMatch(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3>Partido #{editingMatch.id}</h3>
+
+            <div className="form-group">
+              <label>Pareja A</label>
+              <select
+                className="input-field"
+                value={editingMatch.teamA}
+                onChange={(e) => setEditingMatch({ ...editingMatch, teamA: e.target.value })}
+              >
+                {teams.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.teamName} ({t.players})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group">
+              <label>Jugadores en este partido (opcional / reemplazo)</label>
+              <input
+                type="text"
+                className="input-field"
+                placeholder={getTeam(editingMatch.teamA).players}
+                value={editingMatch.customPlayersA || ""}
+                onChange={(e) =>
+                  setEditingMatch({ ...editingMatch, customPlayersA: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Pareja B</label>
+              <select
+                className="input-field"
+                value={editingMatch.teamB}
+                onChange={(e) => setEditingMatch({ ...editingMatch, teamB: e.target.value })}
+              >
+                {teams.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.teamName} ({t.players})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group">
+              <label>Jugadores en este partido (opcional / reemplazo)</label>
+              <input
+                type="text"
+                className="input-field"
+                placeholder={getTeam(editingMatch.teamB).players}
+                value={editingMatch.customPlayersB || ""}
+                onChange={(e) =>
+                  setEditingMatch({ ...editingMatch, customPlayersB: e.target.value })
+                }
+              />
+            </div>
+
             <div className="score-inputs">
               <div className="form-group">
-                <label>{getTeam(editingMatch.teamA).teamName}</label>
+                <label>Puntos {getTeam(editingMatch.teamA).teamName}</label>
                 <input
                   type="number"
                   className="input-field"
@@ -350,7 +411,7 @@ export default function App() {
                 />
               </div>
               <div className="form-group">
-                <label>{getTeam(editingMatch.teamB).teamName}</label>
+                <label>Puntos {getTeam(editingMatch.teamB).teamName}</label>
                 <input
                   type="number"
                   className="input-field"
