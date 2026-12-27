@@ -136,12 +136,12 @@ export default function App() {
   const shareMatchWhatsApp = (m) => {
     const tA = getTeam(m.teamA).teamName;
     const tB = getTeam(m.teamB).teamName;
-    const text = `🎾 *Torneo de Dobles - Partido #${m.id} (Cancha ${m.court})*\n${tA} ${m.scoreA} - ${m.scoreB} ${tB}`;
+    const text = `🎾 *LV OPEN - Partido #${m.id} (Cancha ${m.court})*\n${tA} ${m.scoreA} - ${m.scoreB} ${tB}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const shareTableWhatsApp = () => {
-    let text = `🏆 *Tabla de Posiciones - Torneo de Dobles*\n\n`;
+    let text = `🏆 *Tabla de Posiciones - LV OPEN*\n\n`;
     standings.forEach((s, i) => {
       text += `${i + 1}. ${s.teamName} — *${s.pts} pts* (PJ:${s.pj} | Dif:${s.dif > 0 ? `+${s.dif}` : s.dif})\n`;
     });
@@ -163,7 +163,7 @@ export default function App() {
       {/* Header */}
       <header className="header">
         <div className="header-title">
-          <h1>Torneo de Dobles 🎾</h1>
+          <h1>LV OPEN 🎾</h1>
           <p>{adminName ? `Modo edición: ${adminName}` : "Resultados en vivo · Todos contra todos"}</p>
         </div>
         <button
