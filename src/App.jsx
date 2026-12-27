@@ -402,14 +402,23 @@ export default function App() {
       {editingTeam && (
         <div className="modal-backdrop" onClick={() => setEditingTeam(null)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3>Editar nombre de equipo</h3>
+            <h3>Editar equipo y jugadores</h3>
             <div className="form-group">
-              <label>Jugadores: {editingTeam.players}</label>
+              <label>Nombre de equipo (ej: Los Galácticos)</label>
               <input
                 type="text"
                 className="input-field"
                 value={editingTeam.teamName}
                 onChange={(e) => setEditingTeam({ ...editingTeam, teamName: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <label>Jugadores (ej: Caro y Puni)</label>
+              <input
+                type="text"
+                className="input-field"
+                value={editingTeam.players}
+                onChange={(e) => setEditingTeam({ ...editingTeam, players: e.target.value })}
               />
             </div>
             <div className="modal-actions">
